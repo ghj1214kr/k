@@ -4,7 +4,7 @@ name = "k"
 # - Create "v0.x.y" git tag
 # - Push the above tag (run `git push origin --tags`)
 # Then, CI will publish to crates.io and create a GitHub release.
-version = "0.32.0"
+version = "0.33.0"
 authors = ["Takashi Ogura <t.ogura@gmail.com>"]
 edition = "2021"
 description = "k is for kinematics"
@@ -19,19 +19,17 @@ serde = ["nalgebra/serde-serialize", "dep:serde"]
 
 # Note: nalgebra, simba, urdf-rs, and serde are public dependencies.
 [dependencies]
-nalgebra = "0.34"
-simba = "0.9"
+nalgebra = "0.35"
+simba = "0.10"
 thiserror = "2.0"
 tracing = "0.1"
-urdf-rs = "0.9"
+urdf-rs = "0.10"
 
 serde = { version = "1.0", features = ["derive"], optional = true }
 
 [target.'cfg(not(target_family = "wasm"))'.dev-dependencies]
-clap = { version = "4", features = ["derive"] }
-criterion = "0.7"
-kiss3d = "0.35"
-rand = "0.9"
+criterion = "0.8"
+rand = "0.10"
 
 [target.'cfg(target_family = "wasm")'.dev-dependencies]
 wasm-bindgen-test = "0.3"
